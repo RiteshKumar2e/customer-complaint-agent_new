@@ -245,6 +245,14 @@ def test_ready_reports_email_status(client):
     assert body["database"] == "ok" and body["email"] in ("ok", "not_configured")
 
 
+def test_ready_hides_email_provider_error_detail(client, monkeypatch):
+    monkeypatch.setattr(email_transport, "email_health",
+                        lambda: "error: brevo HTTP 401 unrecognised IP address 203.0.113.9")
+    body = client.get("/health/ready").json()
+    assert body["email"] == "error"
+    assert "203.0.113.9" not in str(body) and "brevo" not in str(body).lower()
+
+
 def test_otp_code_appears_exactly_once_and_logo_is_public(monkeypatch):
     import re
 

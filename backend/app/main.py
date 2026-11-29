@@ -113,4 +113,9 @@ def ready():
         return JSONResponse(status_code=503, content={"status": "unavailable", "database": "unreachable"})
     from app.services.email_transport import email_health
 
-    return {"status": "ok", "database": "ok", "email": email_health()}
+    # The endpoint is public: report only the state; provider error text stays in the logs.
+    email = email_health()
+    if email.startswith("error"):
+        logger.warning("Readiness: email provider check failed: %s", email)
+        email = "error"
+    return {"status": "ok", "database": "ok", "email": email}

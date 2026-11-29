@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import api from "../api";
+import { formatMessageText } from "../utils/formatChat";
 import "../styles/SideChatBot.css";
 
 export default function SideChatBot({ open, onClose }) {
@@ -21,32 +22,6 @@ export default function SideChatBot({ open, onClose }) {
   const sendMessageRef = useRef(null);
   const chatBodyRef = useRef(null);
 
-  // Helper function to format markdown text to HTML
-  const formatMessageText = (text) => {
-    if (!text) return "";
-
-    let formatted = text;
-
-    // Convert **bold** to <strong>
-    formatted = formatted.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
-
-    // Convert *italic* to <em>
-    formatted = formatted.replace(/\*(.+?)\*/g, '<em>$1</em>');
-
-    // Convert `code` to <code>
-    formatted = formatted.replace(/`(.+?)`/g, '<code>$1</code>');
-
-    // Convert line breaks to <br>
-    formatted = formatted.replace(/\n/g, '<br>');
-
-    // Convert numbered lists (1. item)
-    formatted = formatted.replace(/^(\d+)\.\s+(.+)$/gm, '<div class="list-item">$1. $2</div>');
-
-    // Convert bullet points (- item or * item)
-    formatted = formatted.replace(/^[-*]\s+(.+)$/gm, '<div class="list-item">• $1</div>');
-
-    return formatted;
-  };
 
   const inputRef = useRef(null);
 
