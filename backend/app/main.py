@@ -98,6 +98,7 @@ def root():
 
 
 @app.api_route("/health", methods=["GET", "HEAD"], tags=["health"])
+@app.api_route("/api/health", methods=["GET", "HEAD"], include_in_schema=False)  # uptime-monitor URL
 def health():
     """Liveness: the process is up. Does no database or AI work."""
     return {"status": "ok"}

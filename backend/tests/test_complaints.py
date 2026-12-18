@@ -164,7 +164,7 @@ def test_admin_overview_and_csv(setup, client):
 
 def test_health_endpoints_accept_head(client):
     """Uptime monitors probe with HEAD; GET-only routes answered 405 in production."""
-    for path in ("/", "/health", "/health/ready"):
+    for path in ("/", "/health", "/api/health", "/health/ready"):
         assert client.head(path).status_code == 200
         assert client.get(path).status_code == 200
 
