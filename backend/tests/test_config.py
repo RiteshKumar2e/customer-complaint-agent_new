@@ -48,6 +48,16 @@ def test_short_jwt_secret_refused(prod_env):
         validate_for_startup(get_settings())
 
 
+@pytest.mark.parametrize("platform", [("RENDER", "true"), ("VERCEL", "1")])
+def test_hosting_platform_without_environment_counts_as_production(prod_env, platform):
+    prod_env.delenv("ENVIRONMENT")
+    prod_env.setenv(*platform)
+    get_settings.cache_clear()
+    s = get_settings()
+    assert s.is_production
+    assert "https://riteshkr.online" in s.frontend_urls
+
+
 def test_explicit_frontend_url_wins(prod_env):
     prod_env.setenv("FRONTEND_URL", "https://app.example.com, https://example.com/")
     get_settings.cache_clear()

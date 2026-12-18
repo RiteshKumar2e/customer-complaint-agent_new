@@ -182,9 +182,9 @@ def _detect_transport() -> str:
 @lru_cache(maxsize=1)
 def get_settings() -> Settings:
     environment = _env("ENVIRONMENT", "development").lower()
-    if os.getenv("RENDER") and environment == "development":
-        # Render sets RENDER=true on every service; treat it as production so a
-        # forgotten ENVIRONMENT variable cannot downgrade the security checks.
+    if (os.getenv("RENDER") or os.getenv("VERCEL")) and environment == "development":
+        # Render (RENDER=true) and Vercel (VERCEL=1) mark every deployment; treat it as
+        # production so a forgotten ENVIRONMENT variable cannot downgrade the security checks.
         environment = "production"
 
     jwt_secret = _env("JWT_SECRET_KEY")

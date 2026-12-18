@@ -27,7 +27,7 @@ os.environ.update({
     "GOOGLE_CLIENT_ID": "test-google-client-id",
     "FRONTEND_URL": "http://testserver-frontend",
 })
-for key in ("GROQ_API_KEY", "GEMINI_API_KEY", "GOOGLE_API_KEY", "BREVO_API_KEY", "SMTP_HOST", "RENDER",
+for key in ("GROQ_API_KEY", "GEMINI_API_KEY", "GOOGLE_API_KEY", "BREVO_API_KEY", "SMTP_HOST", "RENDER", "VERCEL",
             "AGENT_CAN_VIEW_UNASSIGNED", "SENDER_EMAIL", "ADMIN_EMAIL"):
     os.environ[key] = ""
 
